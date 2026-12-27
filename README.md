@@ -2,7 +2,7 @@
 
 Gleaminary is [Deva Penumaka](https://github.com/deva-penumaka)'s professional engineering portfolio and independent technical laboratory. Its focus is how data, software and AI can improve decisions in manufacturing and supply chain operations.
 
-**Status** — Engineering foundation in progress. The application currently serves the Next.js starter homepage. Portfolio pages and case studies are planned.
+**Status** — The responsive homepage introduces Deva and the planned Shipment & Invoice Reconciliation project. The project will use synthetic data.
 
 **Planned deployment destination** — [gleaminary.com](https://gleaminary.com). The site has not yet been deployed.
 
@@ -69,12 +69,12 @@ Run these commands from the repository root.
 ```text
 gleaminary-web/
 ├── .github/workflows/ci.yml  GitHub Actions validation workflow
-├── public/              Static assets
+├── public/              Brand mark, favicon and conveyor artwork
 ├── src/app/
-│   ├── favicon.ico      Browser tab icon
 │   ├── globals.css      Global styles and Tailwind theme
 │   ├── layout.tsx       Root layout, fonts and metadata
 │   └── page.tsx         Homepage at /
+├── src/components/      Conveyor and reconciliation illustrations
 ├── .gitignore           Files excluded from Git
 ├── AGENTS.md            AI development instructions
 ├── eslint.config.mjs    Lint rules
@@ -128,7 +128,7 @@ Open the pull request's **Checks** tab or the repository's [Actions tab](https:/
 
 ## Planned roadmap
 
-1. Establish the visual identity, accessible navigation and core portfolio pages.
+1. Develop the shipment and invoice reconciliation project using synthetic data.
 2. Publish case studies with reproducible methods, evidence and limitations.
 3. Add automated tests to CI, then review accessibility and performance before deployment.
 4. Explore interactive analytics and evaluated AI demonstrations.
