@@ -77,21 +77,21 @@ nav {
   font-weight: 500;
 }
 
-nav a, .github-link, .brand {
+nav a, .profile-link, .brand {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
 
-nav a:hover, .github-link:hover, .brand:hover {
+nav a:hover, .profile-link:hover, .brand:hover {
   color: var(--mint);
 }
 
-.github-link {
+.profile-link {
   gap: 0.34em;
 }
 
-.github-link svg {
+.profile-link svg {
   width: 1.15em;
   rotate: -45deg;
   color: var(--mint);
@@ -286,7 +286,7 @@ h3 {
   text-wrap: balance;
 }
 
-.project li {
+.tags li {
   padding: 0.3em 0.8em;
   color: #c7d9ee;
   border: 1px solid #29425e;
@@ -301,6 +301,134 @@ h3 {
 
 .match {
   filter: drop-shadow(0 0 12px #00dcd450);
+}
+
+/* The rail stays still while the text enters the viewport. */
+#experience, .credentials {
+  margin-top: clamp(5rem, 8vw, 8rem);
+  scroll-margin-top: 2rem;
+}
+
+.timeline {
+  --rail: clamp(17rem, 30%, 23rem);
+  --gutter: clamp(2rem, 4vw, 4rem);
+  margin-top: clamp(2.5rem, 4vw, 4rem);
+}
+
+.timeline-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rail) 1fr;
+}
+
+.timeline-entry:not(:last-child) {
+  padding-bottom: clamp(3rem, 5vw, 5rem);
+}
+
+.timeline-entry:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: var(--rail);
+  top: 1rem;
+  height: 100%;
+  width: 1px;
+  background: var(--line);
+}
+
+.timeline-entry::after {
+  content: "";
+  position: absolute;
+  left: var(--rail);
+  top: 1rem;
+  translate: -50% -50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--mint);
+  border-radius: 50%;
+  background: var(--midnight);
+}
+
+.timeline-entry:first-child::after {
+  background: var(--mint);
+  box-shadow: 0 0 0 6px #78f5ce16, 0 0 18px #00dcd442;
+}
+
+.role-meta {
+  padding: 0.35rem 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.role-meta .font-mono {
+  color: var(--ink);
+  font-size: 0.88rem;
+  margin-bottom: 0.45rem;
+}
+
+.role-details {
+  padding-left: var(--gutter);
+}
+
+.role-details h3, .credential h3 {
+  margin-top: 0;
+  font-size: clamp(1.4rem, 2.05vw, 1.875rem);
+  letter-spacing: -0.035em;
+  line-height: 1.23;
+  text-wrap: balance;
+}
+
+.organization {
+  color: var(--mint);
+  margin-top: 0.45rem;
+  font-size: clamp(1.03rem, 1.3vw, 1.18rem);
+}
+
+.responsibilities {
+  margin-block: 1.15rem 1.4rem;
+  max-width: 70ch;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: clamp(1rem, 1.2vw, 1.08rem);
+}
+
+.responsibilities li {
+  display: grid;
+  grid-template-columns: 0.5rem 1fr;
+  gap: 0.8rem;
+}
+
+.responsibilities li + li {
+  margin-top: 0.35rem;
+}
+
+.responsibilities li::before {
+  content: "";
+  margin-top: 0.8em;
+  height: 1px;
+  background: var(--cyan);
+}
+
+.credentials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8%;
+}
+
+.credential {
+  margin-top: clamp(2rem, 3vw, 3rem);
+}
+
+.credential h3 {
+  font-size: clamp(1.3rem, 1.75vw, 1.6rem);
+}
+
+.credential-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.87rem;
 }
 
 #about {
@@ -320,6 +448,13 @@ h3 {
   margin-top: 1rem;
 }
 
+.bio .profile-link {
+  margin-top: 1rem;
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
 footer {
   border-top: 1px solid var(--line);
 }
@@ -332,6 +467,27 @@ footer .frame {
 footer small {
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+@media (max-width: 960px) {
+  .timeline {
+    --rail: 0.5rem;
+    --gutter: clamp(1.75rem, 5vw, 3rem);
+  }
+
+  .timeline-entry {
+    grid-template-columns: 1fr;
+    padding-left: calc(var(--rail) + var(--gutter));
+  }
+
+  .role-meta {
+    padding-right: 0;
+    margin-bottom: 1rem;
+  }
+
+  .role-details {
+    padding-left: 0;
+  }
 }
 
 @media (max-width: 760px) {
@@ -388,8 +544,16 @@ footer small {
     padding-top: 1.75rem;
   }
 
-  .project, #about {
+  .project, #about, .credentials {
     grid-template-columns: 1fr;
+  }
+
+  .credentials {
+    gap: 4rem;
+  }
+
+  .role-details .tags li {
+    font-size: 0.76rem;
   }
 
   .project::before {
@@ -419,8 +583,26 @@ footer small {
   }
 }
 
+@media (max-width: 540px) {
+  .site-header .brand {
+    min-width: 44px;
+  }
+
+  .site-header .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  nav {
+    gap: clamp(0.65rem, 3.6vw, 1.2rem);
+  }
+}
+
 @media (max-width: 350px) {
-  nav .github-link svg {
+  nav .profile-link svg {
     display: none;
   }
 }
@@ -434,7 +616,7 @@ footer small {
     transition: color 180ms, background-color 180ms, box-shadow 180ms, translate 180ms;
   }
 
-  .github-link:hover svg {
+  .profile-link:hover svg {
     translate: 2px -2px;
   }
 
@@ -451,7 +633,7 @@ footer small {
   }
 
   @supports (animation-timeline: view()) {
-    .project {
+    .project, .role-meta, .role-details, .credential {
       animation: enter linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 35%;

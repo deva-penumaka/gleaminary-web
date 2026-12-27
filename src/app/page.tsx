@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Certifications, Education, Experience } from "@/components/Career";
 import { Conveyor } from "@/components/Conveyor";
 import { ReconciliationDiagram } from "@/components/ReconciliationDiagram";
 
@@ -24,15 +25,20 @@ function Brand() {
   return (
     <a className="brand" href="#top">
       <Image src="/gleaminary.svg" alt="" width={40} height={44} />
-      Gleaminary
+      <span>Gleaminary</span>
     </a>
   );
 }
 
-function GitHubLink() {
+const profiles = {
+  GitHub: "https://github.com/deva-penumaka",
+  LinkedIn: "https://www.linkedin.com/in/deva-penumaka/",
+};
+
+function ProfileLink({ name }: { name: keyof typeof profiles }) {
   return (
-    <a className="github-link" href="https://github.com/deva-penumaka">
-      GitHub <Arrow />
+    <a className="profile-link" href={profiles[name]}>
+      {name} <Arrow />
     </a>
   );
 }
@@ -47,8 +53,9 @@ function Header() {
         <Brand />
         <nav aria-label="Main" className="flex items-center">
           <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
           <a href="#about">About</a>
-          <GitHubLink />
+          <ProfileLink name="GitHub" />
         </nav>
       </div>
     </header>
@@ -83,7 +90,7 @@ function Projects() {
           <p className="project-question">
             Which shipments were missed, billed twice or priced incorrectly?
           </p>
-          <ul aria-label="Technologies" className="flex gap-2 font-mono">
+          <ul aria-label="Technologies" className="tags flex gap-2 font-mono">
             <li>Python</li>
             <li>SQL</li>
           </ul>
@@ -103,15 +110,22 @@ function About() {
       </div>
       <div className="bio">
         <p>
-          I’m based in Toronto, Canada. Working with ERP systems in manufacturing
-          and supply chain operations shaped the questions I ask about data.
-          When a shipment leaves the dock, how do we know the invoice matches?
+          After studying mechanical engineering, I led a cookie production line
+          and tracked downtime and waste. When I moved into supply chain
+          operations, I used SAP to manage orders and investigate discrepancies
+          in pricing and deliveries.
         </p>
         <p>
-          I hold a master’s in Data Analytics Engineering and a bachelor’s in
-          Mechanical Engineering. I’m interested in how applied AI can help
-          operations teams spot discrepancies and decide what to investigate.
+          Running my own business, I used Python and Excel to find out which
+          marketing campaigns were worth the investment. I went on to earn a
+          master’s in Data Analytics Engineering.
         </p>
+        <p>
+          I’m based in Toronto, Canada. Today I reconcile shipments with
+          invoices and investigate inventory discrepancies. I’m interested in how AI can help
+          operations teams decide which discrepancies to investigate first.
+        </p>
+        <ProfileLink name="LinkedIn" />
       </div>
     </section>
   );
@@ -124,13 +138,21 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Projects />
+        <Experience />
+        <div className="credentials frame">
+          <Education />
+          <Certifications />
+        </div>
         <About />
       </main>
       <footer>
         <div className="frame flex flex-wrap items-center justify-between">
           <Brand />
           <small>© Deva Penumaka</small>
-          <GitHubLink />
+          <div className="flex flex-wrap gap-x-6">
+            <ProfileLink name="GitHub" />
+            <ProfileLink name="LinkedIn" />
+          </div>
         </div>
       </footer>
     </>
