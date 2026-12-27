@@ -1,26 +1,471 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --midnight: #020e22;
+  --mint: #78f5ce;
+  --cyan: #00dcd4;
+  --ink: #f4f8ff;
+  --muted: #afc1d7;
+  --line: #1a334b;
+  --grid: linear-gradient(#28749a20 1px, transparent 1px),
+    linear-gradient(90deg, #28749a20 1px, transparent 1px);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: var(--midnight);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  color: var(--midnight);
+  background: var(--mint);
+}
+
+:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+.frame {
+  width: min(84%, 76rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  padding: 0.75rem 1rem;
+  background: var(--midnight);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .frame {
+  min-height: clamp(5rem, 6.7vw, 6rem);
+}
+
+.brand {
+  gap: 0.65rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.brand img {
+  width: 1.95rem;
+}
+
+nav {
+  gap: clamp(1.5rem, 3.3vw, 3rem);
+  font-weight: 500;
+}
+
+nav a, .github-link, .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+nav a:hover, .github-link:hover, .brand:hover {
+  color: var(--mint);
+}
+
+.github-link {
+  gap: 0.34em;
+}
+
+.github-link svg {
+  width: 1.15em;
+  rotate: -45deg;
+  color: var(--mint);
+}
+
+/* Allow the illustration to extend into the gutter without widening the page. */
+main {
+  overflow: clip;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(30rem, 43vw, 39rem);
+  padding-block: 2rem;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 -10%;
+  background-image: var(--grid);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(ellipse at 32% 50%, #0008, transparent 68%);
+  z-index: -2;
+}
+
+h1, h2, h3 {
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  font-weight: 560;
+}
+
+h1 {
+  font-size: clamp(2.65rem, 5.65vw, 5.1rem);
+  letter-spacing: -0.055em;
+}
+
+.hero-copy {
+  grid-area: 1 / 1;
+  z-index: 1;
+}
+
+.hero-copy p {
+  margin-top: 1.3rem;
+  max-width: 30ch;
+  font-size: clamp(1.13rem, 1.8vw, 1.625rem);
+  color: var(--muted);
+  letter-spacing: -0.02em;
+  line-height: 1.48;
+  text-wrap: balance;
+}
+
+.cta {
+  margin-top: clamp(1.8rem, 2.75vw, 2.5rem);
+  padding: 0.95rem 1.5rem;
+  gap: 1.2rem;
+  border-radius: 0.5rem;
+  background: var(--mint);
+  color: var(--midnight);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.cta:hover {
+  background: #a1ffdf;
+  box-shadow: 0 0 26px #78f5ce26;
+}
+
+.conveyor {
+  position: relative;
+  grid-area: 1 / 1;
+  justify-self: end;
+  margin-right: -8.5%;
+  width: 66.66%;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 96%, transparent),
+    linear-gradient(transparent, black 11%, black 88%, transparent);
+  mask-composite: intersect;
+}
+
+.conveyor img {
+  width: 100%;
+  height: auto;
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  fill: #ebffff;
+  filter: drop-shadow(0 0 6px var(--cyan));
+}
+
+.particles circle {
+  opacity: 0;
+  offset-anchor: center;
+}
+
+/* Project and profile */
+#projects {
+  padding-top: 2rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: clamp(2rem, 3.15vw, 2.875rem);
+}
+
+.section-title::before {
+  content: "";
+  width: 0.3em;
+  height: 0.63em;
+  margin-left: 0.1em;
+  border-inline: 0.08em solid var(--mint);
+  transform: skew(-18deg);
+}
+
+.section-title::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  margin-left: 0.35em;
+  background: var(--line);
+}
+
+.project {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  align-items: center;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  border: 1px solid #21405a;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: linear-gradient(110deg, #071930, #04142b);
+}
+
+.project::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grid), radial-gradient(ellipse at 78% 50%, #00565b45, transparent 48%);
+  background-size: 32px 32px, 32px 32px, cover;
+  mask-image: linear-gradient(90deg, transparent 35%, black 85%);
+  z-index: -1;
+}
+
+.project-copy {
+  padding: clamp(2rem, 3.75vw, 3.5rem) 0 clamp(2rem, 3.75vw, 3.5rem) clamp(2rem, 4vw, 3.75rem);
+}
+
+.status, .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  color: var(--mint);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid;
+  border-radius: 50%;
+}
+
+h3 {
+  margin-top: 1.25rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.125rem);
+}
+
+.project-question, .bio {
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.65;
+  letter-spacing: -0.012em;
+  color: var(--muted);
+}
+
+.project-question {
+  margin: 1rem 0 1.65rem;
+  max-width: 43ch;
+  text-wrap: balance;
+}
+
+.project li {
+  padding: 0.3em 0.8em;
+  color: #c7d9ee;
+  border: 1px solid #29425e;
+  border-radius: 0.35rem;
+  font-size: 0.83rem;
+}
+
+.diagram {
+  width: 92%;
+  justify-self: center;
+}
+
+.match {
+  filter: drop-shadow(0 0 12px #00dcd450);
+}
+
+#about {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr;
+  gap: 8%;
+  padding-block: clamp(5rem, 9vw, 9rem);
+}
+
+#about h2 {
+  font-size: clamp(2rem, 3.5vw, 3.125rem);
+  margin-top: 1.3rem;
+  text-wrap: balance;
+}
+
+.bio p + p {
+  margin-top: 1rem;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+}
+
+footer .frame {
+  padding-block: 2rem;
+  gap: 0.75rem;
+}
+
+footer small {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .frame {
+    width: 88%;
+  }
+
+  .site-header .frame {
+    min-height: 4.5rem;
+  }
+
+  .brand {
+    gap: 0.37rem;
+    font-size: clamp(1rem, 4.9vw, 1.3rem);
+  }
+
+  .brand img {
+    width: 1.35em;
+  }
+
+  nav {
+    font-size: clamp(0.8rem, 3.55vw, 0.95rem);
+    gap: clamp(0.7rem, 3.65vw, 1.5rem);
+  }
+
+  .hero {
+    padding: clamp(3.25rem, 10vw, 5rem) 0 0;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 10.9vw, 4.2rem);
+  }
+
+  .hero-copy p {
+    margin: 1rem auto 0;
+    font-size: clamp(1rem, 4.4vw, 1.3rem);
+  }
+
+  .cta {
+    margin-top: 1.65rem;
+    padding: 0.8rem 1.2rem;
+    font-size: 0.95rem;
+  }
+
+  .conveyor {
+    grid-area: 2 / 1;
+    width: min(114%, 37rem);
+    justify-self: center;
+    margin: 0.75rem 0 0;
+  }
+
+  #projects {
+    padding-top: 1.75rem;
+  }
+
+  .project, #about {
+    grid-template-columns: 1fr;
+  }
+
+  .project::before {
+    mask-image: linear-gradient(0deg, black, transparent 65%);
+  }
+
+  .project-copy {
+    padding: 1.8rem clamp(1.2rem, 5vw, 2.5rem) 0;
+  }
+
+  .status {
+    font-size: 0.69rem;
+  }
+
+  .diagram {
+    max-width: 25rem;
+    margin-block: 0.75rem;
+  }
+
+  #about {
+    gap: 1.5rem;
+  }
+
+  footer small {
+    order: 1;
+    width: 100%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (max-width: 350px) {
+  nav .github-link svg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  a, a svg {
+    transition: color 180ms, background-color 180ms, box-shadow 180ms, translate 180ms;
+  }
+
+  .github-link:hover svg {
+    translate: 2px -2px;
+  }
+
+  .cta:hover svg {
+    translate: 4px;
+  }
+
+  .hero-copy {
+    animation: enter 650ms ease-out;
+  }
+
+  .particles circle {
+    animation: stream 3s ease-in-out both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .project {
+      animation: enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes enter {
+  from { opacity: 0.3; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes stream {
+  0% { opacity: 0; offset-distance: 0%; }
+  15%, 80% { opacity: 1; }
+  100% { opacity: 0; offset-distance: 100%; }
 }
