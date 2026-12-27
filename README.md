@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gleaminary
 
-## Getting Started
+Gleaminary is [Deva Penumaka](https://github.com/deva-penumaka)'s professional engineering portfolio and independent technical laboratory. Its focus is how data, software and AI can improve decisions in manufacturing and supply chain operations.
 
-First, run the development server:
+**Status** — Engineering foundation in progress. The application currently serves the Next.js starter homepage. Portfolio pages and case studies are planned.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Planned deployment destination** — [gleaminary.com](https://gleaminary.com). The site has not yet been deployed.
+
+## Professional objectives
+
+Deva brings a background in mechanical engineering, data analytics engineering, manufacturing operations, supply chain management, ERP systems and business intelligence.
+
+The portfolio will connect technical work to operational questions. For example, how should a planner balance stockout risk against the cost of excess inventory?
+
+- **Data analytics and analytics engineering** — Define trustworthy metrics and explain how they inform decisions.
+- **Data, cloud and software engineering** — Show how pipelines and applications are designed, tested and maintained.
+- **AI and agentic AI** — Evaluate model and agent behavior, document failure cases and identify where human review matters.
+
+Each planned case study will give business readers a concise explanation of the problem and outcome, followed by implementation details, trade-offs and evidence for technical reviewers.
+
+## Technology stack
+
+| Area | Technology |
+| --- | --- |
+| Runtime and packages | Node.js 26 LTS and npm |
+| Application | Next.js 16 App Router and React 19 |
+| Language | TypeScript 5 with strict checking |
+| Styling and bundling | Tailwind CSS 4 and Turbopack |
+| Code quality | ESLint 10 with Next.js and TypeScript rules |
+
+## Local development
+
+### Prerequisites
+
+Install Git, Node.js 26 LTS (the current development runtime) and npm. Verify the tools in Windows PowerShell.
+
+```powershell
+git --version
+node --version
+npm --version
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Install and run
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+From the directory where you keep your projects, clone the [repository](https://github.com/deva-penumaka/gleaminary-web) and install the versions recorded in `package-lock.json`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```powershell
+git clone https://github.com/deva-penumaka/gleaminary-web.git
+Set-Location gleaminary-web
+npm ci
+npm run dev
+```
 
-## Learn More
+Open [localhost:3000](http://localhost:3000) or the address printed in the terminal. Edit [src/app/page.tsx](src/app/page.tsx) to change the homepage. Press `Ctrl+C` to stop the server.
 
-To learn more about Next.js, take a look at the following resources:
+### Available npm scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Run these commands from the repository root.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| PowerShell command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server with live updates. |
+| `npm run lint` | Check the source with ESLint. |
+| `npm run build` | Create an optimized production build locally. |
+| `npm run start` | Serve a successful production build locally. |
 
-## Deploy on Vercel
+## Current project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+gleaminary-web/
+├── public/              Static assets
+├── src/app/
+│   ├── favicon.ico      Browser tab icon
+│   ├── globals.css      Global styles and Tailwind theme
+│   ├── layout.tsx       Root layout, fonts and metadata
+│   └── page.tsx         Homepage at /
+├── .gitignore           Files excluded from Git
+├── AGENTS.md            AI development instructions
+├── eslint.config.mjs    Lint rules
+├── next.config.ts       Next.js and Turbopack settings
+├── package-lock.json    Locked dependency versions
+├── package.json         Dependencies and npm scripts
+├── README.md            Project guide
+└── tsconfig.json        TypeScript settings and import aliases
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Architecture
+
+The App Router maps pages under `src/app/` to URLs. The root layout wraps the homepage. The `@/*` import alias resolves to `src/*`.
+
+As the site grows, keep portfolio content separate from presentation and business logic. Use Server Components by default and reserve Client Components for interactive features. Independently deployable data projects will live in separate repositories linked from their case studies.
+
+## Development workflow
+
+1. Define the change and how to verify it. Inspect the working tree and use a focused branch.
+2. Make a small change and review the diff. For code changes, run the following checks in PowerShell.
+
+   ```powershell
+   npm run lint
+   npx next typegen
+   npx tsc --noEmit
+   ```
+
+   Next.js generates route types before TypeScript checks the application. There is currently no automated test script.
+3. Check affected pages on small and large screens and navigate by keyboard. Run `npm run build` for significant application changes.
+4. Review the results and use Conventional Commits, such as `docs: clarify local setup`.
+
+### AI-assisted engineering
+
+[AGENTS.md](AGENTS.md) guides AI contributors. Agents inspect existing code and the installed Next.js documentation, explain trade-offs in plain language and report supporting checks. Deva reviews the work and authorizes commits, pushes, merges and deployments.
+
+## Planned roadmap
+
+1. Establish the visual identity, accessible navigation and core portfolio pages.
+2. Publish case studies with reproducible methods, evidence and limitations.
+3. Add automated tests and continuous integration, then review accessibility and performance before deployment.
+4. Explore interactive analytics and evaluated AI demonstrations.
+
+## Data privacy and integrity
+
+Use public, authorized or clearly labeled synthetic and simulated data. Document sources and limitations. Exclude confidential employer information, sensitive personal details and credentials. Distinguish measured outcomes from estimates and label work in progress accurately.
+
+## Author
+
+[Deva Penumaka](https://github.com/deva-penumaka) · [Gleaminary repository](https://github.com/deva-penumaka/gleaminary-web)
