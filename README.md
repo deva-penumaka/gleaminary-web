@@ -68,6 +68,7 @@ Run these commands from the repository root.
 
 ```text
 gleaminary-web/
+├── .github/workflows/ci.yml  GitHub Actions validation workflow
 ├── public/              Static assets
 ├── src/app/
 │   ├── favicon.ico      Browser tab icon
@@ -93,27 +94,43 @@ As the site grows, keep portfolio content separate from presentation and busines
 ## Development workflow
 
 1. Define the change and how to verify it. Inspect the working tree and use a focused branch.
-2. Make a small change and review the diff. For code changes, run the following checks in PowerShell.
-
-   ```powershell
-   npm run lint
-   npx next typegen
-   npx tsc --noEmit
-   ```
-
-   Next.js generates route types before TypeScript checks the application. There is currently no automated test script.
-3. Check affected pages on small and large screens and navigate by keyboard. Run `npm run build` for significant application changes.
+2. Make a small change, review the diff and [run the CI checks locally](#reproduce-the-checks-locally).
+3. Check affected pages on small and large screens and navigate by keyboard.
 4. Review the results and use Conventional Commits, such as `docs: clarify local setup`.
 
 ### AI-assisted engineering
 
 [AGENTS.md](AGENTS.md) guides AI contributors. Agents inspect existing code and the installed Next.js documentation, explain trade-offs in plain language and report supporting checks. Deva reviews the work and authorizes commits, pushes, merges and deployments.
 
+## Continuous integration
+
+Continuous integration (CI) checks changes in a clean environment so reviewers can catch problems before merging. The [GitHub Actions workflow](.github/workflows/ci.yml) runs on pull requests targeting `main` and on pushes to `main`. Once the workflow is on the default branch, maintainers can also select **Actions → CI → Run workflow** to start a manual run.
+
+The **Validate application** job uses Ubuntu and Node.js 26. It caches npm downloads, installs dependencies from the lockfile, runs ESLint, generates Next.js route types, checks TypeScript without emitting JavaScript and builds the production application. A failed step stops the job. The workflow does not deploy the site.
+
+### Reproduce the checks locally
+
+From the repository root, run these commands in PowerShell with Node.js 26. Stop at the first failure. `npm ci` replaces the existing `node_modules` directory, so skip that step if you already have a matching installation and only want to rerun the checks.
+
+```powershell
+npm ci
+npm run lint
+npx next typegen
+npx tsc --noEmit
+npm run build
+```
+
+If a sandboxed build reports `connect EACCES 127.0.0.1` while a CSS worker connects to Turbopack, the environment denied a local connection. Record the build as blocked until you can verify it in a local terminal or on GitHub Actions. This error alone does not establish an application defect.
+
+### View results
+
+Open the pull request's **Checks** tab or the repository's [Actions tab](https://github.com/deva-penumaka/gleaminary-web/actions). Select a **CI** run, open **Validate application** and expand a step to read its log.
+
 ## Planned roadmap
 
 1. Establish the visual identity, accessible navigation and core portfolio pages.
 2. Publish case studies with reproducible methods, evidence and limitations.
-3. Add automated tests and continuous integration, then review accessibility and performance before deployment.
+3. Add automated tests to CI, then review accessibility and performance before deployment.
 4. Explore interactive analytics and evaluated AI demonstrations.
 
 ## Data privacy and integrity
