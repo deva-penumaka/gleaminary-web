@@ -2,7 +2,7 @@
 
 Gleaminary is [Deva Penumaka](https://github.com/deva-penumaka)'s professional engineering portfolio and independent technical laboratory. Its focus is how data, software and AI can improve decisions in manufacturing and supply chain operations.
 
-**Status** — The responsive homepage introduces Deva and the planned Shipment & Invoice Reconciliation project. The project will use synthetic data.
+**Status** — The homepage features [Fresh Retail Demand Forecasting](src/app/projects/demand-forecasting/page.tsx), an interactive historical backtest at `/projects/demand-forecasting`.
 
 **Planned deployment destination** — [gleaminary.com](https://gleaminary.com). The site has not yet been deployed.
 
@@ -70,11 +70,15 @@ Run these commands from the repository root.
 gleaminary-web/
 ├── .github/workflows/ci.yml  GitHub Actions validation workflow
 ├── public/              Brand mark, favicon and conveyor artwork
+├── scripts/             Forecast import and standalone Node tests
 ├── src/app/
 │   ├── globals.css      Global styles and Tailwind theme
 │   ├── layout.tsx       Root layout, fonts and metadata
-│   └── page.tsx         Homepage at /
-├── src/components/      Conveyor and reconciliation illustrations
+│   ├── page.tsx         Homepage at /
+│   └── projects/demand-forecasting/  Dashboard route and scoped styles
+├── src/components/      Career, conveyor and forecast illustration
+├── src/data/            Career content and versioned reporting snapshot
+├── src/lib/forecast.ts  Types, selection, scoring and CSV serialization
 ├── .gitignore           Files excluded from Git
 ├── AGENTS.md            AI development instructions
 ├── eslint.config.mjs    Lint rules
@@ -87,9 +91,47 @@ gleaminary-web/
 
 ## Architecture
 
-The App Router maps pages under `src/app/` to URLs. The root layout wraps the homepage. The `@/*` import alias resolves to `src/*`.
+The App Router maps pages under `src/app/` to URLs. The root layout wraps both pages. The `@/*` import alias resolves to `src/*`.
 
-As the site grows, keep portfolio content separate from presentation and business logic. Use Server Components by default and reserve Client Components for interactive features. Independently deployable data projects will live in separate repositories linked from their case studies.
+## Fresh Retail Demand Forecasting
+
+Open [the local dashboard](http://localhost:3000/projects/demand-forecasting) after starting the site. The [forecasting repository](https://github.com/deva-penumaka/gleaminary-demand-forecasting) owns raw data validation, feature engineering, training, backtesting and SQL scoring. The website includes a small static snapshot, so builds and filtering require no sibling checkout, database, credentials or forecasting service. Updates require a reviewed refresh and rebuild.
+
+The route's `page.tsx` and `Engineering.tsx` render on the server. `Dashboard.tsx` manages shared filters, KPIs, tabs and downloads. `Overview.tsx`, `SalesChart.tsx`, `Performance.tsx`, `Stockouts.tsx` and `Exceptions.tsx` present the analysis. `dashboard.module.css` scopes dashboard styles. `format.ts` uses UTC for calendar dates. The homepage's `ForecastDiagram.tsx` uses the same daily aggregation on the server.
+
+### Snapshot v1
+
+Yangyang Wang et al. (2025), [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K), [paper](https://arxiv.org/abs/2505.16319), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Gleaminary selected fields and examples, engineered predictors, fitted a model and aggregated results. The 97-day source panel covers March 28 through July 2, 2024. Each Wednesday from May 29 through June 26 starts a seven-day evaluation, ending July 2.
+
+- `output/forecast.csv` supplies 420 rows in `src/data/forecast-v1.ts`. Each row represents one Wednesday origin, target day, observed outage segment and model. Each model covers the same 1,750,000 store-product days.
+- `output/scores.csv` supplies 24 rounded SQL benchmarks in `src/data/scores-v1.json` for validation only.
+- `output/Gleaminary-Forecast.html` supplies two illustrative Tuesday histories and July 2 predictions. The importer extracts the JSON literal with `JSON.parse` and never executes report code.
+
+### Refresh and validate
+
+From the website root with Node 26, supply the path to validated reporting outputs. Only the first command requires those files. The importer checks unquoted UTF-8 schemas, finite numbers, unique combinations, date coverage, consistent counts and sales, model order, examples and score agreement before writing the two files.
+
+```powershell
+node scripts/import-forecast.mjs ../gleaminary-demand-forecasting/output
+node --test scripts/forecast.test.mjs
+npm run lint
+npx next typegen
+npx tsc --noEmit
+npm run build
+git diff --check
+```
+
+Review the generated diff and recheck the homepage figures, example descriptions, date ranges and investigation shortcut. Version new coverage or schemas separately and update the importer, types, tests and UI together. The standalone tests exercise 96 filter combinations and compare 24 weekly and pooled scores with a tolerance of 0.0005 percentage points. Run these tests locally in addition to the existing website CI checks.
+
+### Reading the results
+
+Group by a single model before summing `rows_scored` or `actual`. WAPE is `100 × sum(abs_error) / sum(actual)`. Bias is `100 × sum(error) / sum(actual)`, with error equal to forecast minus actual. Absolute errors were calculated per store-product day before aggregation. Averaging daily ratios changes their weights. Taking the absolute difference of totals hides offsetting errors.
+
+Relative WAPE reduction is `100 × (baseline WAPE − model WAPE) / baseline WAPE`. The four-week weekday average uses identical dates and outage groups. Negative reduction means higher error. Calculate before display rounding and show N/A for zero denominators. Export includes only the selected model, period and outage rows. Weekly and outage comparisons retain the other weeks or segments for context.
+
+The illustrative investigation priorities use absolute daily bias of at least 10% for High, 5% to below 10% for Review and below 5% for Routine. They have no validated operational costs behind them. Try sorting June 19–25 by shortfall, then compare the net gap with WAPE to see how offsetting errors affect interpretation.
+
+Sales are normalized. Stockouts between 06:00 and 22:00 can constrain observed sales, and target-day outage groups are available only retrospectively. Two selected examples and five evaluation weeks cannot establish causation, annual performance, lost demand, order quantities or savings.
 
 ## Development workflow
 
@@ -128,7 +170,7 @@ Open the pull request's **Checks** tab or the repository's [Actions tab](https:/
 
 ## Planned roadmap
 
-1. Develop the shipment and invoice reconciliation project using synthetic data.
+1. Evaluate the forecasting methods over longer seasonal histories.
 2. Publish case studies with reproducible methods, evidence and limitations.
 3. Add automated tests to CI, then review accessibility and performance before deployment.
 4. Explore interactive analytics and evaluated AI demonstrations.

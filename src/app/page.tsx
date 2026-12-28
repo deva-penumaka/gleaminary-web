@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { Certifications, Education, Experience } from "@/components/Career";
 import { Conveyor } from "@/components/Conveyor";
-import { ReconciliationDiagram } from "@/components/ReconciliationDiagram";
+import Link from "next/link";
+import { ForecastDiagram } from "@/components/ForecastDiagram";
+import { repository } from "@/lib/forecast";
 
 function Arrow() {
   return (
@@ -85,17 +87,31 @@ function Projects() {
       </h2>
       <article className="project" aria-labelledby="project-name">
         <div className="project-copy">
-          <p className="status font-mono">Planned — Synthetic Data</p>
-          <h3 id="project-name">Shipment &amp; Invoice Reconciliation</h3>
+          <p className="status font-mono">Featured project</p>
+          <h3 id="project-name">Fresh Retail Demand Forecasting</h3>
           <p className="project-question">
-            Which shipments were missed, billed twice or priced incorrectly?
+            Investigating how machine learning and product availability
+            influence forecasting decisions in perishable food retail.
           </p>
-          <ul aria-label="Technologies" className="tags flex gap-2 font-mono">
+          <ul className="project-results">
+            <li><strong>4.85M</strong> historical observations</li>
+            <li><strong>50,000</strong> store-product combinations</li>
+            <li><strong>8.87%</strong> relative WAPE reduction versus the four-week average</li>
+          </ul>
+          <ul aria-label="Technologies" className="tags flex flex-wrap gap-2 font-mono">
             <li>Python</li>
             <li>SQL</li>
+            <li>Machine Learning</li>
+            <li>GitHub Actions</li>
           </ul>
+          <div className="project-links flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link className="cta inline-flex items-center" href="/projects/demand-forecasting">
+              Explore application <Arrow />
+            </Link>
+            <a href={repository} className="profile-link">GitHub <Arrow /></a>
+          </div>
         </div>
-        <ReconciliationDiagram />
+        <ForecastDiagram />
       </article>
     </section>
   );
