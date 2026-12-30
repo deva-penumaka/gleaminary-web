@@ -4,11 +4,12 @@ import Link from "next/link";
 import { dataset, repository } from "@/lib/forecast";
 import Dashboard from "./Dashboard";
 import Engineering from "./Engineering";
+import PowerBI from "./PowerBI";
 import s from "./dashboard.module.css";
 
 export const metadata: Metadata = {
   title: "Fresh Retail Demand Forecasting · Gleaminary",
-  description: "Compare four sales forecasts and investigate stockouts and planning exceptions in a five-week FreshRetailNet-50K backtest.",
+  description: "Compare four forecasts in a five-week FreshRetailNet-50K backtest. Explore stockouts, planning exceptions and the Power BI report and semantic model.",
 };
 
 export default function ForecastPage() {
@@ -35,7 +36,7 @@ export default function ForecastPage() {
           <h1>Fresh Retail Demand Forecasting</h1>
           <p>Can better sales forecasts help food retailers balance product availability and waste? This project evaluates four forecasting methods across 50,000 store-product combinations.</p>
         </div>
-        <Dashboard><Engineering /></Dashboard>
+        <Dashboard engineering={<Engineering />} powerBI={<PowerBI />} />
         <div className={s.credit}>
           Derived forecasts by Gleaminary · <a href={dataset}>FreshRetailNet-50K</a> · Yangyang Wang et al. (2025) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
         </div>

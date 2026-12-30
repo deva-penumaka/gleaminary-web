@@ -97,7 +97,23 @@ The App Router maps pages under `src/app/` to URLs. The root layout wraps both p
 
 Open [the local dashboard](http://localhost:3000/projects/demand-forecasting) after starting the site. The [forecasting repository](https://github.com/deva-penumaka/gleaminary-demand-forecasting) owns raw data validation, feature engineering, training, backtesting and SQL scoring. The website includes a small static snapshot, so builds and filtering require no sibling checkout, database, credentials or forecasting service. Updates require a reviewed refresh and rebuild.
 
-The route's `page.tsx` and `Engineering.tsx` render on the server. `Dashboard.tsx` manages shared filters, KPIs, tabs and downloads. `Overview.tsx`, `SalesChart.tsx`, `Performance.tsx`, `Stockouts.tsx` and `Exceptions.tsx` present the analysis. `dashboard.module.css` scopes dashboard styles. `format.ts` uses UTC for calendar dates. The homepage's `ForecastDiagram.tsx` uses the same daily aggregation on the server.
+The route's `page.tsx`, `Engineering.tsx` and `PowerBI.tsx` render on the server. `Dashboard.tsx` manages shared filters, KPIs, tabs and downloads. `Overview.tsx`, `SalesChart.tsx`, `Performance.tsx`, `Stockouts.tsx` and `Exceptions.tsx` present the analysis. CSS modules scope dashboard styles. `format.ts` uses UTC for calendar dates. The homepage's `ForecastDiagram.tsx` uses the same daily aggregation on the server.
+
+### Power BI report guide
+
+The [Power BI project](https://github.com/deva-penumaka/gleaminary-powerbi) imports seven [dimensional Parquet tables](https://github.com/deva-penumaka/gleaminary-demand-forecasting/blob/main/docs/power-bi-model.md) from the same historical backtest. The sixth tab describes the Desktop report and its relationships. Its benchmark panel always uses the full evaluation snapshot so it can be compared with the [verification results](https://github.com/deva-penumaka/gleaminary-powerbi/blob/main/docs/runtime-verification.md). Dashboard filters still control the top KPIs and CSV export.
+
+The gallery presents five static Power BI Desktop captures. Select a preview to enlarge it, then use **Zoom in** to inspect figures. Press **Escape** or select **Close** to return to the gallery. The site needs no Power BI service connection, credentials, PBIX or warehouse files.
+
+To refresh previews, replace the reviewed 16:9 PNGs in `public/images/power-bi/`, update the dimensions and alternative text in `src/data/power-bi.ts`, run the regression tests and rebuild. Check for private details before publishing. Next.js optimizes thumbnails and the viewer loads the original PNG on demand. The server omits missing images while preserving page descriptions. The gallery test flags missing assets.
+
+| Report page | PNG filename |
+| --- | --- |
+| Executive overview | `overview.png` |
+| Forecast performance | `performance.png` |
+| Stockout intelligence | `stockouts.png` |
+| Store and product rankings | `stores-and-products.png` |
+| Demand planning exceptions | `exceptions.png` |
 
 ### Snapshot v1
 
@@ -113,7 +129,7 @@ From the website root with Node 26, supply the path to validated reporting outpu
 
 ```powershell
 node scripts/import-forecast.mjs ../gleaminary-demand-forecasting/output
-node --test scripts/forecast.test.mjs
+node --test scripts/forecast.test.mjs scripts/power-bi.test.mjs
 npm run lint
 npx next typegen
 npx tsc --noEmit

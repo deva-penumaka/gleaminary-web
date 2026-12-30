@@ -87,11 +87,11 @@ function Projects() {
       </h2>
       <article className="project" aria-labelledby="project-name">
         <div className="project-copy">
-          <p className="status font-mono">Featured project</p>
+          <p className="status font-mono">Featured project · Analytics engineering</p>
           <h3 id="project-name">Fresh Retail Demand Forecasting</h3>
           <p className="project-question">
-            Investigating how machine learning and product availability
-            influence forecasting decisions in perishable food retail.
+            A historical backtest of four forecasting methods, with a dimensional
+            model and five Power BI pages for investigating stockouts and forecast errors.
           </p>
           <ul className="project-results">
             <li><strong>4.85M</strong> historical observations</li>
@@ -101,14 +101,15 @@ function Projects() {
           <ul aria-label="Technologies" className="tags flex flex-wrap gap-2 font-mono">
             <li>Python</li>
             <li>SQL</li>
-            <li>Machine Learning</li>
-            <li>GitHub Actions</li>
+            <li>Machine learning</li>
+            <li>Power BI</li>
+            <li>DAX</li>
           </ul>
           <div className="project-links flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link className="cta inline-flex items-center" href="/projects/demand-forecasting">
               Explore application <Arrow />
             </Link>
-            <a href={repository} className="profile-link">GitHub <Arrow /></a>
+            <a href={repository} className="profile-link">Forecasting source <Arrow /></a>
           </div>
         </div>
         <ForecastDiagram />
