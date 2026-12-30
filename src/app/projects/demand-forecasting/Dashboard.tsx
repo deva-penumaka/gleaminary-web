@@ -16,8 +16,9 @@ const tabs = [
   ["Stockout intelligence", "M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7 5l9 5"],
   ["Planning exceptions", "M12 2L1 21h22ZM12 9v5m0 3v.5"],
   ["Engineering", "M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"],
+  ["Power BI", "M3 12h5v9H3zM10 7h5v14h-5zM17 2h5v19h-5z"],
 ];
-const shortTabs = ["Overview", "Forecasts", "Stockouts", "Exceptions", "Engineering"];
+const shortTabs = ["Overview", "Forecasts", "Stockouts", "Exceptions", "Engineering", "Power BI"];
 
 function download({ filters, selected }: Report) {
   const blob = new Blob(["\uFEFF", csv(selected)], { type: "text/csv;charset=utf-8" });
@@ -52,7 +53,7 @@ function Metrics({ score }: Pick<Report, "score">) {
   );
 }
 
-export default function Dashboard({ children }: { children: ReactNode }) {
+export default function Dashboard({ engineering, powerBI }: { engineering: ReactNode; powerBI: ReactNode }) {
   const [filters, setFilters] = useState<Filters>(defaults);
   const [tab, setTab] = useState(0);
   const report = analyze(rows, filters);
@@ -103,6 +104,7 @@ export default function Dashboard({ children }: { children: ReactNode }) {
           <p>WAPE divides summed absolute store-product-day errors by total recorded sales. Bias divides summed signed errors (forecast minus sales) by total sales. Both are percentages.</p>
           <p>Relative reduction divides the decrease in WAPE by the four-week weekday average’s WAPE on the same observations. Negative means worse. N/A indicates an undefined ratio. Each store-product day counts once.</p>
         </details>
+        <button className={s.biShortcut} onClick={() => activate(5)}>Power BI ↓</button>
         <button onClick={() => activate(4)}>Methodology ↓</button>
       </div>
       <div className={s.tabRow}>
@@ -142,7 +144,8 @@ export default function Dashboard({ children }: { children: ReactNode }) {
                 setFilters({ ...defaults, week: "2024-06-19" });
                 requestAnimationFrame(() => document.getElementById("exception-detail")?.focus());
               }} />,
-            children,
+            engineering,
+            powerBI,
           ][i]}
         </section>
       ))}
